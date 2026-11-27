@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#6cc63f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Муравьи" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>Муравьиная тропа</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header id="hud">
+      <div class="hud-main">
+        <div id="lvl" class="lvl">Уровень 1</div>
+        <div class="bar" role="progressbar" aria-label="Осталось сахара">
+          <div id="barFill" class="bar-fill"></div>
+          <svg class="bar-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" /><path d="M4 8l8 4 8-4M12 12v8" /></svg>
+          <span id="barText" class="bar-text">0</span>
+        </div>
+      </div>
+      <div class="hud-btns">
+        <button id="home" class="round" aria-label="На карту">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7" /><path d="M6 10v10h12V10" /><path d="M10 20v-5h4v5" /></svg>
+        </button>
+        <button id="sound" class="round" aria-label="Звук" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" /><path class="cross" d="M16 9l5 6M21 9l-5 6" /></svg>
+        </button>
+        <button id="restart" class="round" aria-label="Начать уровень заново">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 107-7H9" /><path d="M10 2L7 5l3 3" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="hint" class="hint">Нажми на муравья у норы</div>
+
+    <section id="map" class="map" hidden>
+      <div class="map-top">
+        <div class="sugar-pill" aria-label="Сахаринки">
+          <svg class="sugar-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" /><path d="M4 8l8 4 8-4M12 12v8" /></svg>
+          <span id="sugarCount">0</span>
+        </div>
+      </div>
+      <div class="city-box"><canvas id="city"></canvas></div>
+      <div class="city-cap"><b>Муравьиный город</b><span id="cityCap"></span></div>
+      <div id="levelRow" class="level-row"></div>
+      <button id="playBtn" class="btn btn-play">Играть</button>
+    </section>
+
+    <script type="module" src="/src/boot.js"></script>
+  </body>
+</html>
