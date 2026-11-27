@@ -58,7 +58,7 @@ scene.add(sun, sun.target);
 const TEX = { grass: grassTexture(), dirt: dirtTexture(), wood: woodTexture(), sugar: sugarTexture(), cloth: clothTexture() };
 // Нарисованная поляна: размер картинки и доля песчаной середины по ширине и высоте.
 const MEADOW = CONCEPT ? { w: 1024, h: 1536, sandW: 0.84, sandH: 0.76 } : { w: 941, h: 1672, sandW: 0.756, sandH: 0.816 };
-TEX.meadow = new THREE.TextureLoader().load(CONCEPT ? './art/meadow-concept.jpg' : './art/meadow.jpg', () => renderer.render(scene, camera));
+TEX.meadow = new THREE.TextureLoader().load(CONCEPT ? './art/meadow-concept.webp' : './art/meadow.webp', () => renderer.render(scene, camera));
 TEX.meadow.colorSpace = THREE.SRGBColorSpace;
 TEX.meadow.anisotropy = 8;
 const sugarMats = {};
@@ -1819,6 +1819,7 @@ function loop(now) {
 loadSprites()
   .catch(() => {}) // без спрайтов остаются 3D-муравьи
   .finally(() => {
+    window.__loader?.finish();
     if (IMG['ant-front']) setCoachFace(antTexture(PALETTE.R.hex, 'ant-front').image.toDataURL());
     loadLevel(progress.level);
     showMap();

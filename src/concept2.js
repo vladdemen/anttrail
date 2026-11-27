@@ -66,9 +66,11 @@ const IMG = {};
 function load(name, file) {
   return new Promise((res) => {
     const im = new Image();
-    im.onload = () => res((IMG[name] = im));
-    im.onerror = () => res(null);
-    im.src = SRC + file;
+    const L = window.__loader;
+    L?.add();
+    im.onload = () => (L?.tick(), res((IMG[name] = im)));
+    im.onerror = () => (L?.tick(), res(null));
+    im.src = SRC + file.replace(/\.(png|jpg)$/, '.webp');
   });
 }
 const KEYS = Object.keys(PALETTE);
@@ -148,7 +150,7 @@ const ui = {
 document.getElementById('home').style.display = 'none'; // карты города в концепте нет
 document.getElementById('map').hidden = true;
 document.getElementById('hint').hidden = true;
-setCoachFace(SRC + 'mascot.png');
+setCoachFace(SRC + 'mascot.webp');
 const streakEl = document.createElement('div');
 streakEl.className = 'streak';
 streakEl.hidden = true;
@@ -713,6 +715,7 @@ function loop(now) {
 }
 
 ready.then(() => {
+  window.__loader?.finish();
   loadLevel(progress.level);
   requestAnimationFrame(loop);
 });

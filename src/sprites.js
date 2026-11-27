@@ -12,9 +12,11 @@ export function loadSprites() {
       (n) =>
         new Promise((res, rej) => {
           const im = new Image();
-          im.onload = () => res((IMG[n] = im));
-          im.onerror = rej;
-          im.src = `./sprites/${CONCEPT ? 'concept/' : ''}${n}.png`;
+          const L = window.__loader;
+          L?.add();
+          im.onload = () => (L?.tick(), res((IMG[n] = im)));
+          im.onerror = (e) => (L?.tick(), rej(e));
+          im.src = CONCEPT ? `./sprites/concept/${n}.png` : `./sprites/${n}.webp`;
         }),
     ),
   );

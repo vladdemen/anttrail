@@ -3,7 +3,59 @@
 const HASH = '32cdb619196200050ab0af581a10fb83cfc63b1a20f58d4bafb6313d55a3f0e9';
 const KEY = 'anttrail.pass';
 
+// Экран загрузки: игры сообщают о каждой картинке, полоска показывает, сколько готово.
+const loader = {
+  total: 0,
+  done: 0,
+  el: null,
+  show() {
+    const css = document.createElement('style');
+    css.textContent = `
+.boot{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:16px;
+  background:oklch(0.62 0.13 135);font-family:'Trebuchet MS',system-ui,sans-serif;color:oklch(0.97 0.03 90);
+  transition:opacity .25s ease-out}
+.boot b{font-size:22px;text-shadow:0 2px 0 oklch(0.24 0.045 50 / .5)}
+.boot i{display:block;width:min(240px,70vw);height:14px;border-radius:9px;overflow:hidden;
+  background:oklch(0.24 0.045 50 / .35);box-shadow:inset 0 2px 0 oklch(0.24 0.045 50 / .3)}
+.boot i::after{content:'';display:block;height:100%;width:100%;border-radius:9px;background:oklch(0.86 0.17 88);
+  transform:scaleX(var(--p,0.04));transform-origin:left;transition:transform .2s ease-out}
+.boot span{font-size:15px;opacity:.85}
+.boot.out{opacity:0}
+@media (prefers-reduced-motion:reduce){.boot,.boot i::after{transition:none}}`;
+    document.head.append(css);
+    this.el = document.createElement('div');
+    this.el.className = 'boot';
+    this.el.setAttribute('role', 'status');
+    this.el.innerHTML = '<b>Муравьиная тропа</b><i></i><span>Загрузка</span>';
+    document.body.append(this.el);
+    this.css = css;
+  },
+  draw() {
+    if (!this.el) return;
+    const p = this.total ? this.done / this.total : 0;
+    this.el.style.setProperty('--p', Math.max(0.04, p));
+    this.el.querySelector('span').textContent = this.total ? `Загрузка ${Math.round(p * 100)}%` : 'Загрузка';
+  },
+  add() {
+    this.total++;
+    this.draw();
+  },
+  tick() {
+    this.done++;
+    this.draw();
+  },
+  finish() {
+    const el = this.el, css = this.css;
+    if (!el) return;
+    this.el = null;
+    el.classList.add('out');
+    setTimeout(() => (el.remove(), css.remove()), 260);
+  },
+};
+window.__loader = loader;
+
 function start() {
+  loader.show();
   if (new URLSearchParams(location.search).has('concept')) import('./concept2.js');
   else import('./main.js');
 }
